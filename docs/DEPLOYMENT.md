@@ -4,9 +4,9 @@
 
 - Docker Engine com Compose v2;
 - token GitHub armazenado fora do Git;
-- modelo instalado no Ollama;
-- repositorio alvo clonado em uma pasta exclusiva para o agente;
-- permissao de rede entre o container Bastiao e o Ollama.
+- stack Open WebUI ativa, com Ollama na GPU e rede Docker `open-webui_default`;
+- modelo instalado no Ollama da stack Open WebUI;
+- repositorio alvo clonado em uma pasta exclusiva para o agente.
 
 ## Configuracao inicial
 
@@ -64,11 +64,10 @@ acao/arquivos. Aprovar nao executa imediatamente: a tarefa retoma no proximo cic
 Solicitacoes e auditoria persistem em `state/`. Nao habilite modo sem aprovacao
 por issue durante a operacao normal.
 
-Baixe o modelo no Ollama:
+Baixe o modelo no Ollama da stack Open WebUI:
 
 ```bash
-docker compose up -d ollama
-docker exec bastiao-ollama ollama pull llama3.2:3b
+docker exec ollama ollama pull llama3.2:3b
 ```
 
 ## Subida do agente

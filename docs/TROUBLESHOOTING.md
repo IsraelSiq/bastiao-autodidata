@@ -22,13 +22,14 @@ token para depurar.
 ## Erro de modelo ou timeout
 
 ```bash
-docker compose up -d ollama
-docker exec bastiao-ollama ollama list
-curl http://127.0.0.1:11434/api/tags
+docker network inspect open-webui_default
+docker exec ollama ollama list
 ```
 
-Confira `BASTIAO_MODEL` e `OMNIROUTE_URL`. Dentro do container, `localhost`
-nao aponta para o servico Ollama; use `http://ollama:11434/v1`.
+Confirme que o agente e o Ollama da stack Open WebUI estao na rede
+`open-webui_default` e confira `BASTIAO_MODEL`. Dentro do container,
+`localhost` nao aponta para o Ollama; o Compose usa
+`http://ollama:11434/v1`.
 
 ## Workspace invalido
 

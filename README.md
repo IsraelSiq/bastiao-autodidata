@@ -166,13 +166,16 @@ python -m compileall -q .
 
 ## Execucao com Docker Compose
 
-O perfil `agent` inicia o agente e o servico Ollama. O workspace montado em
-`./workspace` e o repositorio que o agente pode modificar; o codigo do agente
-fica dentro da imagem.
+O agente usa o Ollama com GPU da stack Open WebUI em
+`http://ollama:11434/v1`. Suba essa stack antes do agente para disponibilizar
+a rede Docker externa `open-webui_default`. Inicie apenas o servico
+`bastiao`; ele nao depende do Ollama local deste Compose.
+
+O workspace montado em `./workspace` e o repositorio que o agente pode
+modificar; o codigo do agente fica dentro da imagem.
 
 ```bash
 copy .env.example .env
-docker compose up -d ollama
 docker compose --profile agent build bastiao
 docker compose --profile agent up -d bastiao
 docker compose --profile agent logs -f bastiao
