@@ -20,8 +20,8 @@ services:
     volumes:
       - ./workspace:/workspace/target
       - ./state:/var/lib/bastiao
-    depends_on:
-      - ollama
+    networks:
+      - open-webui_default
     restart: on-failure:3
 
   ollama:
@@ -45,3 +45,7 @@ services:
 volumes:
   ollama_data:
   chroma_data:
+
+networks:
+  open-webui_default:
+    external: true
